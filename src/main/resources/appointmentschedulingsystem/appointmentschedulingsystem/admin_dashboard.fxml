@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/11.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="appointmentschedulingsystem.appointmentschedulingsystem.AdminDashboardController"
+           style="-fx-background-color: linear-gradient(to bottom right, #4facfe, #00f2fe);">
+
+    <children>
+        <VBox alignment="CENTER"
+              spacing="20"
+              maxWidth="700"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15,0,0,5);">
+
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <children>
+                <Label text="Admin Dashboard">
+                    <font>
+                        <Font size="24"/>
+                    </font>
+                </Label>
+
+                <Label text="Welcome, Administrator!" style="-fx-text-fill: #666; -fx-font-size: 16;"/>
+
+                <!-- Appointment Slots Table -->
+                <TableView fx:id="appointmentsTable" prefHeight="300" prefWidth="600">
+                    <columns>
+                        <TableColumn fx:id="dateColumn" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="timeColumn" text="Time" prefWidth="100"/>
+                        <TableColumn fx:id="durationColumn" text="Duration" prefWidth="100"/>
+                        <TableColumn fx:id="participantsColumn" text="Participants" prefWidth="150"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="15">
+                    <children>
+                        <Button text="Add Appointment"
+                                prefWidth="150"
+                                onAction="#handleAddAppointment"
+                                style="-fx-background-color: #4facfe;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 8;
+                                       -fx-font-weight: bold;
+                                       -fx-cursor: hand;"/>
+                        <Button text="Refresh"
+                                prefWidth="150"
+                                onAction="#handleRefresh"
+                                style="-fx-background-color: #4facfe;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 8;
+                                       -fx-font-weight: bold;
+                                       -fx-cursor: hand;"/>
+                        <Button text="Logout"
+                                prefWidth="150"
+                                onAction="#handleLogout"
+                                style="-fx-background-color: #ff4c4c;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 8;
+                                       -fx-font-weight: bold;
+                                       -fx-cursor: hand;"/>
+                    </children>
+                </HBox>
+            </children>
+
+        </VBox>
+    </children>
+</StackPane>
